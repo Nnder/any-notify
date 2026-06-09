@@ -18,6 +18,7 @@ class NotificationService
             'channel' => $channel,
             'message' => $message,
             'status' => NotificationStatus::Processing,
+            'attempts' => 0,
         ]);
 
         SendNotificationJob::dispatch($notification);
